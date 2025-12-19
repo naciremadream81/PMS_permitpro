@@ -15,7 +15,7 @@
     "NODE_ENV": "production",
     "DATABASE_URL": "${{ Postgres.DATABASE_URL }}",
     "JWT_SECRET": "{{JWT_SECRET}}",
-    "CORS_ORIGIN": "*",
+    "CORS_ORIGIN": "{{CORS_ORIGIN}}",
     "PGHOST": "{{PGHOST}}",
     "PGPORT": "{{PGPORT}}"
   }

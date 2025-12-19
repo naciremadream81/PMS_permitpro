@@ -6,19 +6,19 @@ echo "🚀 Starting PermitPro Backend..."
 echo "⏳ Waiting for database to be ready..."
 sleep 10
 
+# Generate Prisma client first
+echo "🔧 Generating Prisma client..."
+bun run db:generate
+
 # Run database migrations
 echo "🗄️ Running database migrations..."
-bun run prisma migrate deploy || {
-    echo "❌ Migration failed, trying to generate client first..."
-    bun run prisma generate
-    bun run prisma migrate deploy
+bun run db:migrate || {
+    echo "❌ Migration failed, retrying in 5 seconds..."
+    sleep 5
+    bun run db:migrate
 }
 
 echo "✅ Database migrations completed!"
-
-# Generate Prisma client
-echo "🔧 Generating Prisma client..."
-bun run prisma generate
 
 # Start the application
 echo "🚀 Starting backend server..."

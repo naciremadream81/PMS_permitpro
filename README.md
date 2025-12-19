@@ -8,6 +8,7 @@ A comprehensive permit management system built with Express.js, Prisma, and Post
 - **Quick start**: Run `./deploy.sh` for local Docker setup
 - **Perfect for**: Development, testing, learning
 - **Cost**: Free (just your local machine)
+- **Cloudflare Tunnel**: Expose locally via `permit.permitpro.icu` - see `CLOUDFLARE_TUNNEL.md`
 
 ### **2. 🌐 Linode VPS**
 - **Cost**: Starting at $10/month
@@ -49,13 +50,30 @@ docker-compose down
 
 ## 🌐 **Access Points (Local)**
 
-- **Backend API**: http://localhost:8000
+- **Backend API (Local)**: http://localhost:8000
+- **Backend API (Public via Cloudflare)**: https://permit.permitpro.icu
 - **Database**: localhost:5432
 - **API Endpoints**:
   - `GET /api/permits` - List all permits
   - `POST /api/auth/login` - User authentication
   - `POST /api/permits` - Create new permit
   - `GET /api/permits/:id` - Get specific permit
+
+### **🌐 Using Cloudflare Tunnel**
+
+Want to access your local app from anywhere? Use Cloudflare Tunnel:
+
+```bash
+# Start your local app
+./deploy.sh
+
+# In another terminal, start the tunnel
+./start-tunnel.sh
+```
+
+Your app will be accessible at: **https://permit.permitpro.icu**
+
+See `CLOUDFLARE_TUNNEL.md` for complete setup instructions.
 
 ## 🗄️ **Database (Local)**
 
@@ -180,6 +198,7 @@ docker-compose down --rmi all
 ## 📚 **Documentation**
 
 - **`DOCKER_README.md`** - Comprehensive local Docker setup
+- **`CLOUDFLARE_TUNNEL.md`** - Expose local app via Cloudflare Tunnel
 - **`LINODE_DEPLOYMENT.md`** - Deploy on Linode VPS
 - **`GOOGLE_CLOUD_DEPLOYMENT.md`** - Deploy on Google Cloud
 
